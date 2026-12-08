@@ -6,13 +6,13 @@
 
 ## 接入
 
-- 官方伤害依次经过格挡、减伤、伤害转移和 Buffer 等生命损失钩子，最后调用 `Creature.LoseHpInternal`。限定 Prefix 在这个实际扣血入口先消耗临时生命，再把剩余损失交回官方处理。预览和生命损失修改钩子不修改临时生命，不保存待扣减状态。临时生命的减少不视作真实生命损失，相关受伤钩子、统计和死亡结果保持官方真实生命语义。
+- 0.114 的 `GetDamageResults` 在格挡和生命损失修正后，调用 `LoseHpInternal` 预估实际失血、死亡和溢出。临时生命按接收者从预估损失中抵扣。只有官方将这份结果传给 `ApplyDamageResults` 时才消耗对应层数。单独查看伤害预览不会改变战斗状态。
 - 消耗使用官方 `PowerModel.SetAmount` 与 `RemoveInternal`，准确扣除抵消值，触发原生数量变化及移除事件，不经过可能改变消耗量的能力施加倍率；此能力没有额外的 `AfterRemoved` 状态。获得临时生命仍经过官方能力施加流程。
 - 官方 `KillWithoutCheckingWinCondition` 用于主动击杀和灾厄等死亡流程，在其执行前清除临时生命，避免生命尚大于零却进入死亡处理。治疗只恢复真实生命，降低生命上限不由临时生命抵消。
-- 临时生命保存在战斗能力的 `Amount` 中，没有本地玩家特判、额外随机数或外部状态表。沿用原生能力登记、确定性执行和 `NetFullCombatState.PowerState` 校验；官方 `Player.AfterCombatEnd`、`Creature.Reset` 会移除能力，战后不带出。
-- 参考 RitsuLib `NHealthBarForecastPatchHelper` 的做法，复制官方 `NinePatchRect`，沿用原血条的纹理、遮罩和尺寸。项目依赖的 RitsuLib 0.5.20 `FromLeft` 预测色带会被剩余真实生命裁剪，不能直接表达独立临时生命层；因此单独绘制两个覆盖色带，按最大生命计算比例，并用裁剪容器保证少量临时生命不会被九宫格最小边距放大。只改战斗生命条，不将临时生命冒充顶部栏的真实生命。无限生命显示保持原样。
+- 临时生命保存在战斗能力的 `Amount` 中，每份伤害结果只记录本次待消耗的数量。沿用原生能力登记、确定性执行和 `NetFullCombatState.PowerState` 校验；官方 `Player.AfterCombatEnd`、`Creature.Reset` 会移除能力，战后不带出。
+- 参考 RitsuLib `NHealthBarForecastPatchHelper` 的做法，复制官方 `NinePatchRect`，沿用原血条的纹理、遮罩和尺寸。`FromLeft` 预测色带会被剩余真实生命裁剪，不能直接表达独立临时生命层；因此单独绘制两个覆盖色带，按最大生命计算比例，并用裁剪容器保证少量临时生命不会被九宫格最小边距放大。只改战斗生命条，不将临时生命冒充顶部栏的真实生命。无限生命显示保持原样。
 
-所有补丁为 Prefix 或 Postfix，无 Transpiler；未修改官方或 RitsuLib。
+补丁使用 Prefix、Postfix 和 Finalizer，无 Transpiler；未修改官方或 RitsuLib。
 
 ## 验证
 

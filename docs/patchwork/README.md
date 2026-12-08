@@ -20,7 +20,7 @@
 
 `PatchworkMerchantSlot` 继承官方 `NMerchantSlot`，保留原生鼠标/手柄输入、悬停缩放、商人指示手、购买失败动画。通过 RitsuLib 的 `IPatchMethod` 注册将商品并入 `MerchantInventory.AllEntries` 和 `NMerchantInventory.GetAllSlots`，并在原生导航更新后连接额外栏位。没有将芯片伪装成遗物或药水，也不占用它们原有的商品数量。
 
-`PatchworkMerchantEntry` 继承官方 `MerchantEntry`。购买由 RitsuLib 托管同步动作执行，调用官方购买包装方法以保留 `AfterItemPurchased`、购买完成/失败事件和其他商品刷新。由于会员卡等折扣依赖 `LocalContext`，价格由商品所属玩家计算，再通过官方 `PlayerChoiceSynchronizer` 同步；各端扣除相同金额，并且不再额外发送金币奖励同步以避免重复扣款。动作携带商店标识，拒绝跨店的过期请求。每店一次、总计最多 5 块（包括已安装芯片）的既有规则保留，信使不会补货。
+0.114 在 `MerchantInventory.Setup` 中为芯片分配商品 ID。鼠标和手柄购买均进入官方 `MerchantSynchronizer.PurchaseLocalEntry`，各端从购买者的库存按同一个 ID 取出商品，应用该玩家的折扣并结算金币。官方商店处理重复点击、购买反馈和 `AfterItemPurchased`。芯片每店限购一次，总持有上限为 5 块（含已安装芯片），信使不会补货。
 
 本地 Godot 验证覆盖原生栏位/商品注册、鼠标购买、手柄导航、等待同步时的重复点击、50 金币扣款、金币不足、售罄、重复购买、玩家独立库存、折扣金额、下一商店和 5 块上限。使用官方删牌服务的实际点击区域偏移，检查双方普通/悬停缩放组合，并通过真实视口鼠标事件分别点击删牌和芯片。购买后通过 RitsuLib 的 JSON 保存/恢复验证芯片库存与售罄标识仍保留。验证使用当前安装的游戏与 RitsuLib 程序集，在简化商店场景中运行；尚未进行双机实机联机测试。
 

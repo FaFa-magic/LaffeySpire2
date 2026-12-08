@@ -44,9 +44,9 @@ public sealed class PatchworkShopEntriesPatch : IPatchMethod
 	public static bool IsCritical => true;
 	public static ModPatchTarget[] GetTargets() => [new(typeof(MerchantInventory), "get_AllEntries")];
 	[HarmonyPostfix]
-	public static void Postfix(MerchantInventory __instance, ref IEnumerable<MerchantEntry> __result)
+	public static void Postfix(MerchantInventory __instance, List<MerchantEntry> __result)
 	{
-		if (PatchworkShop.GetEntry(__instance) is { } entry) __result = __result.Append(entry);
+		if (PatchworkShop.GetEntry(__instance) is { } entry) __result.Add(entry);
 	}
 }
 

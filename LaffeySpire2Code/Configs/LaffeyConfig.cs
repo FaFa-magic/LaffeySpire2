@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LaffeySpire2.LaffeySpire2Code.Characters;
 using STS2RitsuLib;
 using STS2RitsuLib.Data;
 using STS2RitsuLib.Settings;
@@ -14,6 +15,7 @@ public enum LaffeyMultiplayerModelMode
 
 public sealed class LaffeyConfig
 {
+	public LaffeySkin LastPlayedSkin { get; set; } = LaffeySkin.Default;
 	public LaffeyMultiplayerModelMode 多人模式使用哪种模型 { get; set; } = LaffeyMultiplayerModelMode.手部模型;
 }
 
@@ -27,6 +29,11 @@ public static class LaffeyConfigPage
 		MainFile.ModId, DataKey, SaveScope.Profile,
 		static settings => settings.多人模式使用哪种模型,
 		static (settings, value) => settings.多人模式使用哪种模型 = value);
+
+	internal static readonly ModSettingsValueBinding<LaffeyConfig, LaffeySkin> LastPlayedSkinBinding = new(
+		MainFile.ModId, DataKey, SaveScope.Profile,
+		static settings => settings.LastPlayedSkin,
+		static (settings, value) => settings.LastPlayedSkin = value);
 
 	public static void Register()
 	{

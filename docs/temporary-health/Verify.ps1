@@ -1,9 +1,14 @@
 param(
     [string]$GameDataDir = 'D:/STEAM/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64',
-    [string]$RitsuPath = 'C:/Users/15832/.nuget/packages/sts2.ritsulib/0.5.20/lib/net9.0/STS2-RitsuLib.dll'
+    [string]$RitsuPath
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+if (!$RitsuPath) {
+    $project = [xml](Get-Content (Join-Path $projectRoot 'LaffeySpire2.csproj') -Raw)
+    $version = ($project.Project.ItemGroup.PackageReference | Where-Object Include -EQ 'STS2.RitsuLib').Version
+    $RitsuPath = Join-Path $env:USERPROFILE ".nuget/packages/sts2.ritsulib/$version/lib/net9.0/STS2-RitsuLib.dll"
+}
 $sdkDir = Join-Path 'C:/Program Files/dotnet/sdk' ((& dotnet --version).Trim())
 Add-Type -Path (Join-Path $sdkDir 'Roslyn/bincore/Microsoft.CodeAnalysis.dll')
 Add-Type -Path (Join-Path $sdkDir 'Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll')
@@ -55,8 +60,22 @@ public static class TemporaryHealthChecks
 
     private static DamageResult Lose(Creature creature, decimal amount, ValueProp props = ValueProp.Unblockable | ValueProp.Unpowered)
     {
-        TemporaryHealthLossPatch.Prefix(creature, ref amount);
-        return creature.LoseHpInternal(amount, props);
+        TemporaryHealthCalculationPatch.Prefix(out var state);
+        int before = TemporaryHealth.Get(creature);
+        TemporaryHealthLossPatch.Prefix(creature, true, ref amount);
+        var hp = creature.LoseHpInternal(amount, true);
+        var result = new DamageResult(creature, props) { UnblockedDamage = hp.hpLost, WasTargetKilled = hp.killed, OverkillDamage = hp.overkillAmount };
+        var results = new DamageResults { original = result };
+        TemporaryHealthCalculationPatch.Postfix(results);
+        TemporaryHealthCalculationPatch.Finalizer(state);
+        Check(TemporaryHealth.Get(creature) == before, "Forecast changed temporary HP.");
+        TemporaryHealthCommitPatch.Prefix(results, out var applying);
+        TemporaryHealthCalculationPatch.Commit(results);
+        decimal committed = result.UnblockedDamage;
+        TemporaryHealthLossPatch.Prefix(creature, false, ref committed);
+        creature.LoseHpInternal(committed);
+        TemporaryHealthCommitPatch.Finalizer(applying);
+        return result;
     }
 
     private static void SeedWireIds()
@@ -96,7 +115,7 @@ public static class TemporaryHealthChecks
         ModelDb.Inject(typeof(BufferPower));
         SeedWireIds();
         Check(ModContentRegistry.GetFixedPublicEntry("LaffeySpire2", typeof(TemporaryHealthPower)) == "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER", "Wrong power localization ID.");
-        foreach (var target in TemporaryHealthLossPatch.GetTargets().Concat(TemporaryHealthKillPatch.GetTargets()).Concat(TemporaryHealthBarPatch.GetTargets()))
+        foreach (var target in TemporaryHealthCalculationPatch.GetTargets().Concat(TemporaryHealthCommitPatch.GetTargets()).Concat(TemporaryHealthLossPatch.GetTargets()).Concat(TemporaryHealthKillPatch.GetTargets()).Concat(TemporaryHealthBarPatch.GetTargets()))
             Check(AccessTools.Method(target.TargetType, target.MethodName, target.ParameterTypes) != null, "Missing native patch target.");
         foreach (string field in new[] { "_creature", "_hpForeground", "_hpLabel" })
             Check(AccessTools.Field(typeof(NHealthBar), field) != null, "Missing health bar injection field.");
@@ -203,7 +222,9 @@ $refRoot = Get-ChildItem 'C:/Program Files/dotnet/packs/Microsoft.NETCore.App.Re
 foreach ($file in Get-ChildItem (Join-Path $refRoot.FullName 'ref/net9.0') -Filter '*.dll') {
     $references.Add([Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($file.FullName))
 }
-foreach ($path in @((Join-Path $GameDataDir 'sts2.dll'), (Join-Path $GameDataDir '0Harmony.dll'), (Join-Path $GameDataDir 'GodotSharp.dll'), $RitsuPath)) {
+$paths = @((Join-Path $GameDataDir 'sts2.dll'), (Join-Path $GameDataDir '0Harmony.dll'), (Join-Path $GameDataDir 'GodotSharp.dll'))
+$paths += (Get-ChildItem (Split-Path $RitsuPath) -Filter '*.dll').FullName
+foreach ($path in $paths) {
     $references.Add([Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($path))
     [void][Reflection.Assembly]::LoadFrom($path)
 }

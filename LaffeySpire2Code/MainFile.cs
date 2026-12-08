@@ -35,7 +35,9 @@ public static class MainFile
 		PatchworkActions.Register();
 
 		ModPatcher patcher = RitsuLibFramework.CreatePatcher(ModId, "laffey_patches");
+		patcher.RegisterPatch<TemporaryHealthCalculationPatch>();
 		patcher.RegisterPatch<TemporaryHealthLossPatch>();
+		patcher.RegisterPatch<TemporaryHealthCommitPatch>();
 		patcher.RegisterPatch<TemporaryHealthKillPatch>();
 		patcher.RegisterPatch<TemporaryHealthBarPatch>();
 		patcher.RegisterPatch<LaffeyDreamTransitionPatch>();
@@ -45,14 +47,23 @@ public static class MainFile
 		patcher.RegisterPatch<LaffeySkinAncientDialogueLookupPatch>();
 		patcher.RegisterPatch<LaffeySharedGameOverProgressionPatch>();
 		patcher.RegisterPatch<LaffeySkinSelectPatch>();
+		patcher.RegisterPatch<LaffeyRestorePreferredSkinPatch>();
+		patcher.RegisterPatch<LaffeySavePreferredSkinPatch>();
 		patcher.RegisterPatch<LaffeySkinSelectEmbarkPatch>();
 		patcher.RegisterPatch<LaffeySkinSelectUnreadyPatch>();
+		patcher.RegisterPatch<LaffeyDreadSkinPanelPatch>();
+		patcher.RegisterPatch<LaffeyDreadRotationTogglePatch>();
+		patcher.RegisterPatch<LaffeyDreadRotationIdPatch>();
+		patcher.RegisterPatch<LaffeyDreadSaveRotationPatch>();
+		patcher.RegisterPatch<LaffeyDreadPreferredCharacterPatch>();
+		patcher.RegisterPatch<LaffeySpecialModeRemoteSelectionPatch>();
+		patcher.RegisterPatch<LaffeyDailySkinSetupPatch>();
+		patcher.RegisterPatch<LaffeyDailySkinPanelPatch>();
+		patcher.RegisterPatch<LaffeyDailySkinAscensionPatch>();
+		patcher.RegisterPatch<LaffeyDailySaveSkinPatch>();
+		patcher.RegisterPatch<LaffeySkinModifierCharactersPatch>();
 		patcher.RegisterPatch<LaffeyCombatSpineIdleBootstrapPatch>();
 		patcher.RegisterPatch<LaffeyDeathAnimationCuePatch>();
-		patcher.RegisterPatch<LaffeyQualityUpgradePatch>();
-		patcher.RegisterPatch<LaffeyQualityInspectorContextPatch>();
-		patcher.RegisterPatch<LaffeyQualityLibraryPatch>();
-		patcher.RegisterPatch<LaffeyQualityInspectorPatch>();
 		patcher.RegisterPatch<SolomonSeaRunPatch>();
 		patcher.RegisterPatch<SolomonSeaActLoadPatch>();
 		patcher.RegisterPatch<SolomonSeaActSerializePatch>();

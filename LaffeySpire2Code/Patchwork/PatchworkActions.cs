@@ -1,8 +1,6 @@
 using System.Text.Json;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
-using MegaCrit.Sts2.Core.GameActions;
-using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -11,7 +9,6 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
-using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Networking.ManagedActions;
 using STS2RitsuLib.Screens;
@@ -19,7 +16,7 @@ using STS2RitsuLib.Screens;
 namespace LaffeySpire2.LaffeySpire2Code.Patchwork;
 
 public sealed record PatchworkActionPayload(int Kind, int PieceId, int X, int Y, int Rotation, bool Flipped,
-	int PlacementIndex = -1, PatchworkPlacement? OriginalPlacement = null, string? ShopId = null);
+	int PlacementIndex = -1, PatchworkPlacement? OriginalPlacement = null);
 
 public static class PatchworkActions
 {
@@ -40,10 +37,6 @@ public static class PatchworkActions
 			new PatchworkActionPayload(0, placement.PieceId, placement.X, placement.Y,
 				placement.Rotation, placement.Flipped), player.NetId);
 
-	public static bool RequestShopPurchase(Player player, string shopKey) =>
-		RitsuLibManagedNetActions.Request(RunManager.Instance, Descriptor,
-			new PatchworkActionPayload(1, 0, 0, 0, 0, false, ShopId: shopKey), player.NetId);
-
 	public static bool RequestMove(Player player, PatchworkPlacement placement, int index, PatchworkPlacement original) =>
 		RitsuLibManagedNetActions.Request(RunManager.Instance, Descriptor,
 			new PatchworkActionPayload(2, placement.PieceId, placement.X, placement.Y, placement.Rotation,
@@ -57,11 +50,6 @@ public static class PatchworkActions
 		Player player = context.Player;
 		if (player.Character is not Characters.LaffeyCharacter)
 			return;
-		if (context.Message.Kind == 1)
-		{
-			await Purchase(player, context.Message.ShopId);
-			return;
-		}
 		if (context.Message.Kind is not (0 or 2) || !PatchworkAccess.CanUseFor(player))
 			return;
 		PatchworkPlacement placement = new()
@@ -136,24 +124,5 @@ public static class PatchworkActions
 			touch.SetupForPlayer(player); options.Add(touch);
 		}
 		return options;
-	}
-
-	private static async Task Purchase(Player player, string? shopId)
-	{
-		if (player.RunState.CurrentRoom is not MerchantRoom room || shopId != ShopKey(player))
-			return;
-		var inventory = room.Inventories.FirstOrDefault(i => i.Player == player);
-		if (inventory == null || PatchworkShop.GetEntry(inventory) is not { IsStocked: true } entry)
-			return;
-		var synchronizer = RunManager.Instance.PlayerChoiceSynchronizer;
-		uint choiceId = synchronizer.ReserveChoiceId(player);
-		int price;
-		if (LocalContext.IsMe(player) && RunManager.Instance.NetService.Type != NetGameType.Replay)
-		{
-			price = Math.Max(0, entry.Cost);
-			synchronizer.SyncLocalChoice(player, choiceId, PlayerChoiceResult.FromIndex(price));
-		}
-		else price = (await synchronizer.WaitForRemoteChoice(player, choiceId)).AsIndex();
-		await entry.PurchaseSynchronized(inventory, price);
 	}
 }

@@ -1,9 +1,14 @@
 param(
     [string]$GameDataDir = 'D:/STEAM/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64',
-    [string]$RitsuPath = 'C:/Users/15832/.nuget/packages/sts2.ritsulib/0.5.20/lib/net9.0/STS2-RitsuLib.dll'
+    [string]$RitsuPath
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+if (!$RitsuPath) {
+    $project = [xml](Get-Content (Join-Path $projectRoot 'LaffeySpire2.csproj') -Raw)
+    $version = ($project.Project.ItemGroup.PackageReference | Where-Object Include -EQ 'STS2.RitsuLib').Version
+    $RitsuPath = Join-Path $env:USERPROFILE ".nuget/packages/sts2.ritsulib/$version/lib/net9.0/STS2-RitsuLib.dll"
+}
 $sdkDir = Join-Path 'C:/Program Files/dotnet/sdk' ((& dotnet --version).Trim())
 Add-Type -Path (Join-Path $sdkDir 'Roslyn/bincore/Microsoft.CodeAnalysis.dll')
 Add-Type -Path (Join-Path $sdkDir 'Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll')
@@ -369,7 +374,8 @@ $refRoot = Get-ChildItem 'C:/Program Files/dotnet/packs/Microsoft.NETCore.App.Re
 foreach ($file in Get-ChildItem (Join-Path $refRoot.FullName 'ref/net9.0') -Filter '*.dll') {
     $references.Add([Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($file.FullName))
 }
-$paths = @((Join-Path $GameDataDir 'sts2.dll'), (Join-Path $GameDataDir '0Harmony.dll'), (Join-Path $GameDataDir 'GodotSharp.dll'), $RitsuPath)
+$paths = @((Join-Path $GameDataDir 'sts2.dll'), (Join-Path $GameDataDir '0Harmony.dll'), (Join-Path $GameDataDir 'GodotSharp.dll'))
+$paths += (Get-ChildItem (Split-Path $RitsuPath) -Filter '*.dll').FullName
 foreach ($path in $paths) {
     $references.Add([Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($path))
     [void][Reflection.Assembly]::LoadFrom($path)

@@ -29,8 +29,7 @@ public static class PatchworkVisuals
 	public static LocString LocalizedPieceName(int id) => LocalizedText(id == 0 ? "SHOP_MODULE" : "MODULE",
 		("Type", Text("CHIP_" + id.ToString("D2"))), ("Id", id), ("Cells", PatchworkBoard.Cells(id, 0, false).Count));
 	public static string PieceName(int id) => LocalizedPieceName(id).GetFormattedText();
-	public static HoverTip PieceHoverTip(int id) => new(LocalizedPieceName(id), LocalizedText("PIECE_DESCRIPTION"))
-		{ Id = $"LAFFEY_PATCHWORK_PIECE_{id:D2}" };
+	public static HoverTip PieceHoverTip(int id) => new(LocalizedPieceName(id), LocalizedText("PIECE_DESCRIPTION"));
 	private static Texture2D Chip(int id)
 	{
 		if (Chips[id] != null) return Chips[id]!;

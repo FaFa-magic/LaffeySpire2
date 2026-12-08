@@ -15,8 +15,7 @@ public sealed partial class PatchworkMerchantSlot : NMerchantSlot
 	public const string ScenePath = "res://LaffeySpire2/scenes/ui/patchwork_merchant_slot.tscn";
 	private PatchworkMerchantEntry _entry = null!;
 	private Control _chip = null!;
-	private bool _pending;
-	private double _refreshSeconds, _pendingSeconds;
+	private double _refreshSeconds;
 	public override MerchantEntry Entry => _entry;
 	protected override CanvasItem Visual => _chip;
 	public void SetEntry(PatchworkMerchantEntry entry) => _entry = entry;
@@ -49,50 +48,32 @@ public sealed partial class PatchworkMerchantSlot : NMerchantSlot
 		MouseFilter = MouseFilterEnum.Ignore;
 		if (!Visible)
 		{
-			_pending = false;
 			ClearHoverTip();
 			return;
 		}
 		base.UpdateVisual();
 		_costLabel.Modulate = _entry.EnoughGold ? StsColors.cream : StsColors.red;
-		_chip.Modulate = _pending ? new Color(1, 1, 1, 0.5f) : Colors.White;
 	}
 	public override void _Process(double delta)
 	{
 		_refreshSeconds += delta;
-		if (_pending && (_pendingSeconds += delta) > 5) _pending = false;
 		if (_refreshSeconds < 0.2) return;
 		_refreshSeconds = 0;
 		UpdateVisual();
 	}
-	protected override Task OnTryPurchase(MerchantInventory? inventory)
-	{
-		if (_pending || inventory == null) return Task.CompletedTask;
-		if (!_entry.IsStocked) _entry.InvokePurchaseFailed(PurchaseStatus.FailureOutOfStock);
-		else if (!_entry.EnoughGold) _entry.InvokePurchaseFailed(PurchaseStatus.FailureGold);
-		else if (PatchworkActions.RequestShopPurchase(inventory.Player, _entry.ShopKey))
-		{
-			_pending = true;
-			_pendingSeconds = 0;
-			UpdateVisual();
-		}
-		return Task.CompletedTask;
-	}
 	private void PurchaseFailed(PurchaseStatus status)
 	{
-		_pending = false;
 		OnPurchaseFailed(status);
 		UpdateVisual();
 	}
 	private void PurchaseCompleted(PurchaseStatus status, MerchantEntry entry)
 	{
-		_pending = false;
 		TriggerMerchantHandToPointHere();
 		UpdateVisual();
 	}
 	protected override void CreateHoverTip()
 	{
-		if (_pending || !_entry.IsStocked || NGame.Instance == null) return;
+		if (!_entry.IsStocked || NGame.Instance == null) return;
 		var tip = new HoverTip(PatchworkVisuals.LocalizedText("SHOP_TITLE"),
 			PatchworkVisuals.LocalizedText("SHOP_DESCRIPTION"));
 		NHoverTipSet.CreateAndShow(this, tip, HoverTipAlignment.Left);
