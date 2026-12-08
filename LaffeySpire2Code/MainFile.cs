@@ -35,6 +35,9 @@ public static class MainFile
 		PatchworkActions.Register();
 
 		ModPatcher patcher = RitsuLibFramework.CreatePatcher(ModId, "laffey_patches");
+		patcher.RegisterPatch<TemporaryHealthLossPatch>();
+		patcher.RegisterPatch<TemporaryHealthKillPatch>();
+		patcher.RegisterPatch<TemporaryHealthBarPatch>();
 		patcher.RegisterPatch<LaffeyDreamTransitionPatch>();
 		patcher.RegisterPatch<LaffeySkinEnumerationPatch>();
 		patcher.RegisterPatch<LaffeySkinCardLibrarySelectionPatch>();
@@ -45,6 +48,7 @@ public static class MainFile
 		patcher.RegisterPatch<LaffeySkinSelectEmbarkPatch>();
 		patcher.RegisterPatch<LaffeySkinSelectUnreadyPatch>();
 		patcher.RegisterPatch<LaffeyCombatSpineIdleBootstrapPatch>();
+		patcher.RegisterPatch<LaffeyDeathAnimationCuePatch>();
 		patcher.RegisterPatch<LaffeyQualityUpgradePatch>();
 		patcher.RegisterPatch<LaffeyQualityInspectorContextPatch>();
 		patcher.RegisterPatch<LaffeyQualityLibraryPatch>();

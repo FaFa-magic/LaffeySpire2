@@ -1,0 +1,5 @@
+{
+  "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER.title": "Temporary Health",
+  "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER.description": "You have [blue]{Amount}[/blue] [gold]Temporary Health[/gold]. Lose Temporary Health before losing HP. Removed at the end of combat.",
+  "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER.smartDescription": "You have [blue]{Amount}[/blue] [gold]Temporary Health[/gold]. Lose Temporary Health before losing HP. Removed at the end of combat."
+}

@@ -20,5 +20,11 @@
   "LAFFEY_SPIRE2_RELIC_HUGGY_PILLOW_OF_BRAVERY.flavor": "即使沉入梦乡，勇气也不会消失。",
   "LAFFEY_SPIRE2_RELIC_NINTH_NIGHT_ALARM.title": "第九夜的闹钟",
   "LAFFEY_SPIRE2_RELIC_NINTH_NIGHT_ALARM.description": "每经过你的[blue]{Turns}[/blue]个回合，获得[blue]1[/blue]层[gold]唤醒时刻[/gold]。",
-  "LAFFEY_SPIRE2_RELIC_NINTH_NIGHT_ALARM.flavor": "再困也不能错过约定的时间。"
+  "LAFFEY_SPIRE2_RELIC_NINTH_NIGHT_ALARM.flavor": "再困也不能错过约定的时间。",
+  "LAFFEY_SPIRE2_RELIC_SLUMBER_BLANKET.title": "安睡毛毯",
+  "LAFFEY_SPIRE2_RELIC_SLUMBER_BLANKET.description": "你的回合结束时，若你的[gold]格挡[/gold]少于[blue]{BlockThreshold}[/blue]点，获得[blue]{Block}[/blue]点[gold]格挡[/gold]。",
+  "LAFFEY_SPIRE2_RELIC_SLUMBER_BLANKET.flavor": "裹紧一点……风浪就吵不醒拉菲了。",
+  "LAFFEY_SPIRE2_RELIC_UNSINKABLE_OATH.title": "不沉的誓约",
+  "LAFFEY_SPIRE2_RELIC_UNSINKABLE_OATH.description": "若你拥有至少[blue]{VulnerableThreshold}[/blue]层[gold]易伤[/gold]，你受到的伤害减少[blue]{DamageReduction}%[/blue]。",
+  "LAFFEY_SPIRE2_RELIC_UNSINKABLE_OATH.flavor": "伤痕不是终点，拉菲还会继续战斗。"
 }

@@ -1,0 +1,8 @@
+{
+  "LAFFEY_SPIRE2_RELIC_SLUMBER_BLANKET.title": "Slumber Blanket",
+  "LAFFEY_SPIRE2_RELIC_SLUMBER_BLANKET.description": "At the end of your turn, if you have less than [blue]{BlockThreshold}[/blue] [gold]Block[/gold], gain [blue]{Block}[/blue] [gold]Block[/gold].",
+  "LAFFEY_SPIRE2_RELIC_SLUMBER_BLANKET.flavor": "Wrapped up tight, even the waves cannot wake Laffey.",
+  "LAFFEY_SPIRE2_RELIC_UNSINKABLE_OATH.title": "Unsinkable Oath",
+  "LAFFEY_SPIRE2_RELIC_UNSINKABLE_OATH.description": "If you have at least [blue]{VulnerableThreshold}[/blue] [gold]Vulnerable[/gold], take [blue]{DamageReduction}%[/blue] less damage.",
+  "LAFFEY_SPIRE2_RELIC_UNSINKABLE_OATH.flavor": "Scars are not the end. Laffey will keep fighting."
+}
