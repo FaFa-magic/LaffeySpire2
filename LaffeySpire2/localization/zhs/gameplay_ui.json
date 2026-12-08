@@ -1,4 +1,7 @@
 {
+  "LAFFEY_BATTLE_REWARDS.victory": "全面获胜",
+  "LAFFEY_BATTLE_REWARDS.result": "战斗结算",
+  "LAFFEY_BATTLE_REWARDS.character": "拉菲",
   "LAFFEY_SPIRE2_REWARD_PATCHWORK_PIECE": "电子元件 {Piece}",
   "LAFFEY_PATCHWORK_TITLE": "白鹰 · 战术芯片装配台",
   "LAFFEY_PATCHWORK_BOARD": "芯片底板 / {Size} × {Size}",

@@ -1,5 +1,6 @@
 using System.Reflection;
 using LaffeySpire2.LaffeySpire2Code.Configs;
+using LaffeySpire2.LaffeySpire2Code.Nodes.Ui;
 using LaffeySpire2.LaffeySpire2Code.Patches;
 using LaffeySpire2.LaffeySpire2Code.Patchwork;
 using LaffeySpire2.LaffeySpire2Code.Relics;
@@ -26,6 +27,7 @@ public static class MainFile
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
 		LaffeyConfigPage.Register();
+		NLaffeyBattleRewards.Register();
 		RitsuLibFramework.RegisterTouchOfOrobasRefinementMapping<LaffeyPillow, HuggyPillowOfBravery>();
 		RitsuLibFramework.RegisterArchaicToothTranscendenceMapping<
 			Cards.Basic.Strike,
@@ -35,6 +37,10 @@ public static class MainFile
 		PatchworkActions.Register();
 
 		ModPatcher patcher = RitsuLibFramework.CreatePatcher(ModId, "laffey_patches");
+		patcher.RegisterPatch<LaffeyBattleRewardsShownPatch>();
+		patcher.RegisterPatch<LaffeyBattleRewardsHiddenPatch>();
+		patcher.RegisterPatch<LaffeyBattleRewardsProceedPatch>();
+		patcher.RegisterPatch<LaffeyBattleRewardsHoverTipPatch>();
 		patcher.RegisterPatch<TemporaryHealthCalculationPatch>();
 		patcher.RegisterPatch<TemporaryHealthLossPatch>();
 		patcher.RegisterPatch<TemporaryHealthCommitPatch>();

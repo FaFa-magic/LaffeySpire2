@@ -15,6 +15,7 @@ public enum LaffeyMultiplayerModelMode
 
 public sealed class LaffeyConfig
 {
+	public bool CustomBattleRewards { get; set; } = true;
 	public LaffeySkin LastPlayedSkin { get; set; } = LaffeySkin.Default;
 	public LaffeyMultiplayerModelMode 多人模式使用哪种模型 { get; set; } = LaffeyMultiplayerModelMode.手部模型;
 }
@@ -34,6 +35,11 @@ public static class LaffeyConfigPage
 		MainFile.ModId, DataKey, SaveScope.Profile,
 		static settings => settings.LastPlayedSkin,
 		static (settings, value) => settings.LastPlayedSkin = value);
+
+	internal static readonly ModSettingsValueBinding<LaffeyConfig, bool> CustomBattleRewardsBinding = new(
+		MainFile.ModId, DataKey, SaveScope.Profile,
+		static settings => settings.CustomBattleRewards,
+		static (settings, value) => settings.CustomBattleRewards = value);
 
 	public static void Register()
 	{
@@ -56,7 +62,9 @@ public static class LaffeyConfigPage
 						new(LaffeyMultiplayerModelMode.手部模型, Text("config.modelMode.hand", "Hand model")),
 						new(LaffeyMultiplayerModelMode.腿部模型, Text("config.modelMode.legs", "Leg model"))
 					],
-					presentation: ModSettingsChoicePresentation.Dropdown)));
+					presentation: ModSettingsChoicePresentation.Dropdown)
+				.AddToggle("custom_battle_rewards", Text("config.customBattleRewards.label", "Use Laffey’s battle results screen"),
+					CustomBattleRewardsBinding, Text("config.customBattleRewards.description", "Turn off to use the original screen. Applies to the next battle reward."))));
 	}
 
 	private static ModSettingsText Text(string key, string fallback) =>

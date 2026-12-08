@@ -1,4 +1,7 @@
 {
+  "LAFFEY_SPIRE2_POWER_NINTH_NIGHT_ALARM_POWER.title": "Wake-up Call",
+  "LAFFEY_SPIRE2_POWER_NINTH_NIGHT_ALARM_POWER.description": "At the end of this turn, take an extra turn. Lose [blue]1[/blue] stack when you enter an extra turn.",
+  "LAFFEY_SPIRE2_POWER_NINTH_NIGHT_ALARM_POWER.smartDescription": "At the end of each of the next [blue]{Amount}[/blue] turns, take an extra turn. Lose [blue]1[/blue] stack when you enter an extra turn.",
   "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER.title": "Temporary Health",
   "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER.description": "You have [blue]{Amount}[/blue] [gold]Temporary Health[/gold]. Lose Temporary Health before losing HP. Removed at the end of combat.",
   "LAFFEY_SPIRE2_POWER_TEMPORARY_HEALTH_POWER.smartDescription": "You have [blue]{Amount}[/blue] [gold]Temporary Health[/gold]. Lose Temporary Health before losing HP. Removed at the end of combat."

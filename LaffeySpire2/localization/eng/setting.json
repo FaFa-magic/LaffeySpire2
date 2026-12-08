@@ -4,5 +4,7 @@
   "config.section.general": "General",
   "config.modelMode.label": "Multiplayer model",
   "config.modelMode.hand": "Hand model",
-  "config.modelMode.legs": "Leg model"
+  "config.modelMode.legs": "Leg model",
+  "config.customBattleRewards.label": "Use Laffey’s battle results screen",
+  "config.customBattleRewards.description": "Turn off to use the original screen. Applies to the next battle reward."
 }

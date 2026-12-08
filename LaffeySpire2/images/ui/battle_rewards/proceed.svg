@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="269" height="108" viewBox="0 0 269 108">
+<defs><linearGradient id="lacquer" x2="0" y2="1"><stop stop-color="#32748d"/><stop offset="1" stop-color="#193854"/></linearGradient></defs>
+<path d="M32 8H264L233 101H5Z" fill="url(#lacquer)" stroke="#a4e6f3" stroke-width="4"/>
+<path d="M39 18H251M22 90H228" fill="none" stroke="#b9e9f6" stroke-width="2" opacity=".65"/>
+<path d="M227 47l9 7-9 7M235 47l9 7-9 7" fill="none" stroke="#ffdda9" stroke-width="2.5"/>
+</svg>

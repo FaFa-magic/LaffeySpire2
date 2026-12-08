@@ -4,5 +4,7 @@
   "config.section.general": "通用",
   "config.modelMode.label": "多人模式模型",
   "config.modelMode.hand": "手部模型",
-  "config.modelMode.legs": "腿部模型"
+  "config.modelMode.legs": "腿部模型",
+  "config.customBattleRewards.label": "启用拉菲专属战斗奖励界面",
+  "config.customBattleRewards.description": "关闭后使用游戏原版界面。从下一次战斗奖励起生效。"
 }
